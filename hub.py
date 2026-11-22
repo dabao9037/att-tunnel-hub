@@ -438,6 +438,7 @@ def collect_nodes(timeout=40.0):
                 'port': n.get('port', ''),
                 'sni': n.get('sni', ''),
                 'exit': n.get('exit', ''),
+                'host': n.get('host', ''),
                 'online': bool(n.get('online')),
                 'ip': n.get('ip', ''),
                 'up': n.get('up') or 0,
@@ -962,6 +963,7 @@ function row(n){
     +'<td>'+esc(n.name)+'</td>'
     +'<td><span class="pill '+cls+'"'+tip+'>'+txt+'</span></td>'
     +'<td class="mono">'+ip+'</td>'
+    +'<td class="mono">'+(n.host?esc(n.host):'<span class="mut">默认</span>')+'</td>'
     +'<td class="num">'+esc(n.port)+'</td>'
     +'<td class="mono">'+esc(n.sni||"—")+'</td>'
     +'<td class="num">'+fb(n.total)+'</td>'
@@ -995,7 +997,7 @@ async function load(){
     ns.sort((a,b)=>a.fwd===b.fwd?a.name.localeCompare(b.name):a.fwd.localeCompare(b.fwd));
     $("#tbl").innerHTML=ns.length
       ?'<table><thead><tr><th>转发机</th><th>节点</th><th>状态</th><th>出口 IP</th>'
-        +'<th>入口端口</th><th>伪装域名</th><th>累计流量</th><th>当前速率</th><th></th></tr></thead>'
+        +'<th>对外地址</th><th>入口端口</th><th>伪装域名</th><th>累计流量</th><th>当前速率</th><th></th></tr></thead>'
         +'<tbody>'+ns.map(row).join("")+'</tbody></table>'
       :'<div class="empty"><b>还没有落地节点</b><span class="mut">进某台转发机的「管理落地机」添加节点。</span></div>';
     $("#meta").textContent="更新于 "+new Date().toLocaleTimeString('zh-CN',{hour12:false});
