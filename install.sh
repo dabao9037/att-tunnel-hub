@@ -10,9 +10,9 @@
 #       落地机 = att-tunnel B 端，主动外拨连转发机，与节点 1:1。
 set -Eeuo pipefail
 
-VERSION="1.11.6"
+VERSION="1.11.7"
 # 固定 att-tunnel 到含 v2.6.0（第三种出口方式 Tsubasa）的提交；升级 att-tunnel 时同步改这个 pin。
-ATT_REPO_RAW="${ATT_REPO_RAW:-https://raw.githubusercontent.com/dabao9037/att-tunnel/96dcf3801e3a57c2b262ccc1ea29139ea1bc7256/install.sh}"
+ATT_REPO_RAW="${ATT_REPO_RAW:-https://raw.githubusercontent.com/dabao9037/att-tunnel/43a2ed13bed7fd392e164ab384a70853df6fc05a/install.sh}"
 HUB_RAW_URL="${HUB_RAW_URL:-https://raw.githubusercontent.com/dabao9037/att-tunnel-hub/main/install.sh}"
 # 转发机装 att-tunnel 入口端时用的 REALITY 伪装域名。取 att-tunnel 预置列表第一个；
 # 万一它不支持 TLS 1.3，att-tunnel 自己会换成预置列表里可用的那个，不会回头问人。
